@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy: Threat Intel Search</title>
+<meta name="description" content="Privacy policy for the Threat Intel Search browser extension. No servers, no analytics, no telemetry. Indicators go only to the sites and vendor APIs you choose, straight from your browser.">
+<link rel="canonical" href="https://threatintel.menzo.dev/privacy.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-128.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1317" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Threat Intel Search">
+<meta property="og:title" content="Privacy policy: Threat Intel Search">
+<meta property="og:description" content="No servers, no analytics, no telemetry. Indicators go only to the sites and vendor APIs you choose.">
+<meta property="og:url" content="https://threatintel.menzo.dev/privacy.html">
+<meta property="og:image" content="https://threatintel.menzo.dev/og.png?v=20261113">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ThreatIntelSearch browser context menu with IP, domain, and hash lookups.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://threatintel.menzo.dev/og.png?v=20261113">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="pill" aria-label="Main">
+<a class="brand" href="./"><img src="icon-128.png" alt="" width="24" height="24">Threat Intel Search</a>
+<div class="links"><a href="./#how">How it works</a><a href="./#sources">Sources</a><a href="./#privacy">Privacy</a><a href="./#install">Install</a><a href="./#faq">FAQ</a></div>
+<a class="btn sm" href="./#install">Install</a>
+</nav>
+<main id="main" class="doc">
+<p class="eyebrow">Privacy</p>
+<h1>Privacy policy</h1>
+<p class="meta">Last updated October 13, 2026. This policy covers the Threat Intel Search browser extension.</p>
+
+<p>Threat Intel Search does <strong>not</strong> collect, store on any server, transmit to its author, or sell any user data. It has no servers, no analytics and no telemetry.</p>
+
+<h2>What the extension touches</h2>
+<ul>
+<li><strong>The text you select</strong>, at the moment you pick one of its right-click menu entries. It does not read page content otherwise.</li>
+<li><strong>API keys you choose to enter</strong> in its settings (optional).</li>
+</ul>
+
+<h2>What stays in your browser</h2>
+<p>Stored in the browser's local extension storage, never sent to the author:</p>
+<ul>
+<li>Your optional VirusTotal, AbuseIPDB and AlienVault OTX API keys, and whether each vendor last accepted or rejected them.</li>
+<li>Your "fetch a score" setting.</li>
+<li>Recent score results (the indicator and a one-line summary per vendor) for 30 minutes, so repeat lookups don't use up your API quota. The settings page has a button to clear them, and uninstalling the extension removes everything.</li>
+</ul>
+
+<h2>What leaves your browser, and only when you ask</h2>
+<ul>
+<li><strong>Link buttons</strong>, and the <strong>I / D / H</strong> right-click entries, open the third-party sites for that lookup (VirusTotal, AlienVault OTX, AbuseIPDB, MaxMind, GreyNoise, Shodan InternetDB, urlscan.io, SecurityTrails, Whois.com, crt.sh, MalwareBazaar, or Hybrid Analysis) in new tabs with the indicator in the URL, exactly as if you had typed it into that site yourself.</li>
+<li><strong>Scores</strong>, only if you have added API keys: when you open a lookup, the indicator and the matching key are sent directly from your browser to the API of each vendor you configured (VirusTotal, AbuseIPDB, AlienVault OTX). Nothing is sent to vendors you have not added a key for. These requests carry no cookies. You can turn scoring off in settings while keeping your keys.</li>
+</ul>
+<p>Each vendor's handling of those requests is governed by its own privacy policy.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><code>contextMenus</code>: adds the right-click entries.</li>
+<li><code>storage</code>: keeps the settings, keys and short-lived cache described above.</li>
+<li>Optional access to <code>www.virustotal.com</code>, <code>api.abuseipdb.com</code> and <code>otx.alienvault.com</code>: requested only when you save a key for that vendor, and released again if you remove the key. Used only to call those vendors' APIs.</li>
+<li>Firefox only: the optional "website content" data permission, requested in the same prompt as the vendor access above, because the text you select is sent to those vendors. Firefox lists the extension as collecting no data until you grant it, and it is released when you remove all keys.</li>
+</ul>
+<p>The score is a convenience heuristic, not a verdict.</p>
+
+<h2>Contact</h2>
+<p>Questions or concerns: open an issue at <a href="https://github.com/canmenzo/ThreatIntelSearch/issues">github.com/canmenzo/ThreatIntelSearch/issues</a>.</p>
+</main>
+<footer><div class="wrap"><div class="fb"><a class="brand" href="./"><img src="icon-128.png" alt="" width="24" height="24">Threat Intel Search</a><p>Threat intel lookups from the right-click menu.</p></div><nav aria-label="Footer"><a href="https://github.com/canmenzo/ThreatIntelSearch">GitHub</a><a href="https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg">Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/">Firefox Add-ons</a><a href="privacy.html" aria-current="page">Privacy</a></nav></div><div class="wrap fine"><p>Version 2.1.0. <a href="https://github.com/canmenzo/ThreatIntelSearch/blob/main/LICENSE">MIT licensed</a>. Made by <a href="https://menzo.dev">menzo</a>.</p><nav class="social" aria-label="Social links"><a href="https://x.com/canmenzo" aria-label="X profile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l8.2-9.4L.8 2h6.5l4.4 6.7L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a><a href="https://github.com/canmenzo" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a><a href="https://www.linkedin.com/in/canmenzo/" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="2" fill="currentColor"/><circle cx="6" cy="6" r="1.5" fill="var(--bg)"/><path fill="var(--bg)" d="M4.5 9h3v11h-3zm5.5 0h3v1.5c.7-1.2 1.8-1.8 3.2-1.8 3 0 3.8 1.9 3.8 4.8V20h-3v-6c0-1.7-.3-2.7-1.8-2.7-1.6 0-2.2 1.1-2.2 2.7v6h-3Z"/></svg></a><a href="mailto:hi@menzo.dev" aria-label="Email hi@menzo.dev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 2 9 6 9-6V6l-9 6-9-6v1Z"/></svg></a></nav></div></footer>
+</body>
+</html>
