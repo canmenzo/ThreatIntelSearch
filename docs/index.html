@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threat Intel Search: right-click lookups for IPs, domains and hashes</title>
+<meta name="description" content="Threat Intel Search is a free browser extension for Chrome and Firefox. Select an IP address, domain or file hash, right-click, and look it up across threat intelligence sources from one small panel.">
+<link rel="canonical" href="https://threatintel.menzo.dev/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-128.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1317" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Threat Intel Search">
+<meta property="og:title" content="Threat Intel Search: right-click lookups for IPs, domains and hashes">
+<meta property="og:description" content="Select an indicator. Right-click. Check its threat intelligence sources.">
+<meta property="og:url" content="https://threatintel.menzo.dev/">
+<meta property="og:image" content="https://threatintel.menzo.dev/og.png?v=20261113">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ThreatIntelSearch browser context menu with IP, domain, and hash lookups.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Threat Intel Search: right-click lookups for IPs, domains and hashes">
+<meta name="twitter:description" content="Select an indicator. Right-click. Check its threat intelligence sources.">
+<meta name="twitter:image" content="https://threatintel.menzo.dev/og.png?v=20261113">
+<meta name="twitter:image:alt" content="ThreatIntelSearch browser context menu with IP, domain, and hash lookups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="pill" aria-label="Main">
+<a class="brand" href="#top"><img src="icon-128.png" alt="" width="24" height="24">Threat Intel Search</a>
+<div class="links"><a href="#how">How it works</a><a href="#sources">Sources</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#faq">FAQ</a></div>
+<a class="btn sm" href="#install">Install</a>
+</nav>
+<main id="main">
+<header class="hero" id="top">
+<p class="status"><span class="dot" aria-hidden="true"></span><span>For Chrome and Firefox</span></p>
+<h1>Check any indicator without opening five tabs</h1>
+<p class="sub">Select an IP, domain or file hash, <span class="nw">right-click,</span> and choose Analyze. Every lookup source is one click away.</p>
+<div class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to Chrome</a><a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to Firefox</a><a class="btn ghost" href="#install">See install steps</a></div>
+
+<figure class="demo" id="demo">
+<div class="win" role="img" aria-label="Illustration: in a firewall log, the IP address 185.220.101.47 is selected, the right-click menu opens Threat Intel Search and then Analyze, and the Analyze panel shows a score of 99, Malicious, with evidence from three vendors and one button per source.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="url">example.org/logs/fw01</span><img src="icon-128.png" alt="" width="20" height="20"></div>
+<div class="page" aria-hidden="true">
+<p class="kicker">Firewall log</p>
+<p class="ptitle">Blocked connections on fw01</p>
+<div class="lines">
+<p><span class="ts">2026-11-13 02:14:07</span><span class="ev">fw01 DENY tcp src=<mark id="sel">185.220.101.47</mark> dst=10.20.4.18 dport=3389</span></p>
+<p><span class="ts">2026-11-13 02:14:09</span>fw01 DENY tcp src=185.220.101.47 dst=10.20.4.18 dport=22</p>
+<p><span class="ts">2026-11-13 02:15:31</span>fw01 ALLOW udp src=10.20.4.18 dst=10.20.0.2 dport=53</p>
+<p><span class="ts">2026-11-13 02:16:02</span>fw01 DENY tcp src=185.220.101.47 dst=10.20.4.21 dport=445</p>
+</div>
+<div class="menu main" id="menu"><span>Copy</span><span>Search the web for “185.220.101.47”</span><span>Print</span><hr><span class="ex" id="ex"><img src="icon-128.png" alt="" width="16" height="16">Threat Intel Search<svg viewBox="0 0 12 12"><path d="m4.5 3 3 3-3 3"/></svg></span></div>
+<div class="menu sub" id="sub"><span id="an">Analyze</span><hr><span>I (IP Address)</span><span>D (Domain)</span><span>H (Hash)</span></div>
+<div class="tp" id="tp">
+<div class="tp-top"><img src="icon-128.png" alt="" width="18" height="18">Threat Intel Search<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></div>
+<div class="tp-box"><div class="tp-row"><code>185.220.101.47</code><i><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></i><i>[.]</i></div><p class="tp-facts">AS60729 Stiftung Erneuerbare Freiheit · Fixed Line ISP · DE · Tor exit</p><div class="seg"><span class="on">IP</span><span>Domain</span><span>Hash</span></div></div>
+<div class="tp-box"><div class="tp-head"><div class="gauge"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44"/></svg><span>99</span></div><div class="verdict"><b>Malicious</b><span>High confidence · 3 sources</span></div></div>
+<ul class="evid"><li><em>VirusTotal</em><s style="--w:60%"></s><code>12/94 engines</code></li><li><em>AbuseIPDB</em><s style="--w:80%"></s><code>100% abuse score</code></li><li><em>AlienVault OTX</em><s style="--w:40%"></s><code>50 pulses</code></li></ul></div>
+<p class="tp-h">Sources</p>
+<div class="tp-src"><span><kbd>1</kbd>VirusTotal</span><span><kbd>2</kbd>AlienVault OTX</span><span><kbd>3</kbd>AbuseIPDB</span><span><kbd>4</kbd>MaxMind</span><span><kbd>5</kbd>GreyNoise</span><span><kbd>6</kbd>Shodan InternetDB</span><span><kbd>7</kbd>urlscan.io</span></div>
+<div class="tp-all">Open all 7 IP sources</div>
+</div>
+</div>
+</div>
+<figcaption><ol class="chips" id="chips"><li data-s="1">Select</li><li data-s="2">Right-click</li><li data-s="3">Analyze</li></ol><button class="replay" id="replay" type="button" aria-label="Replay the demo" hidden disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.25 8a5.25 5.25 0 1 1-1.54-3.71M13.25 2.75v3h-3"/></svg><span>Replay</span></button></figcaption>
+</figure>
+</header>
+
+<section class="wrap" id="how">
+<p class="eyebrow rv">How it works</p>
+<h2 class="rv">Select, right-click, look it up</h2>
+<ol class="trio">
+<li class="card rv"><span class="n">1</span><h3>Select</h3><p>Highlight an IP address, domain, or MD5, SHA1 or SHA256 hash on any page.</p></li>
+<li class="card rv"><span class="n">2</span><h3>Right-click</h3><p>Choose <strong>Threat Intel Search</strong>, then <strong>Analyze</strong>. It detects the type for you.</p></li>
+<li class="card rv"><span class="n">3</span><h3>Look it up</h3><p>Open one source from the panel, or every source for the type with <strong>Open all</strong>.</p></li>
+</ol>
+<div class="grid">
+<div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><h3>Cleans up the selection</h3><p>Strips quotes and URL schemes, cuts URLs down to the host, and refangs <code>example[.]com</code> and <code>hxxp://</code>.</p></div>
+<div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h3>Whole log lines</h3><p>Select a full log line and every other indicator in it is one click away.</p></div>
+<div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><h3>Flags private addresses</h3><p>Private, reserved and documentation IPs are flagged, so you do not waste lookups on them.</p></div>
+<div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg><h3>Keyboard first</h3><p><kbd>1</kbd> to <kbd>9</kbd> open a source. <kbd>O</kbd> opens all, <kbd>C</kbd> copies, <kbd>D</kbd> copies defanged.</p></div>
+</div>
+<p class="note rv"><strong>Skip the panel.</strong> The <strong>I</strong>, <strong>D</strong> and <strong>H</strong> menu entries open the standard lookups for an IP, domain or hash straight in new tabs.</p>
+</section>
+
+<section class="wrap" id="sources">
+<p class="eyebrow rv">Sources</p>
+<h2 class="rv">One button per source, by indicator type</h2>
+<div class="grid three">
+<div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3>IP addresses</h3><p>IPv4 and IPv6. Reputation, abuse reports, geolocation and internet scan data.</p><span class="count">7 sources</span></div>
+<div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><h3>Domains</h3><p>Reputation, abuse reports, certificate transparency and WHOIS.</p><span class="count">7 sources</span></div>
+<div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg><h3>File hashes</h3><p>MD5, SHA1 and SHA256. Reputation and malware sandboxes.</p><span class="count">4 sources</span></div>
+</div>
+<p class="note rv"><strong>No account needed.</strong> Each button opens that site's own page for the indicator. The full list of sources is in the <a href="https://github.com/canmenzo/ThreatIntelSearch#readme">README</a>.</p>
+</section>
+
+<section class="wrap" id="screens">
+<p class="eyebrow rv">Screenshots</p>
+<h2 class="rv">What it looks like in your browser</h2>
+<div class="gallery">
+<figure class="rv"><a href="img/menu.png"><img src="img/menu.png" width="1280" height="800" loading="lazy" decoding="async" alt="A firewall log with an IP address selected and the right-click menu open on Threat Intel Search, showing Analyze, I (IP Address), D (Domain) and H (Hash)."></a><figcaption>The right-click menu.</figcaption></figure>
+<figure class="rv"><a href="img/panel.webp"><img src="img/panel.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The Analyze panel shows an IP address with its network owner, a score of 99 Malicious, evidence from three vendors, and one button per source."></a><figcaption>The Analyze panel, shown with sample data.</figcaption></figure>
+</div>
+</section>
+
+<div class="tagline"><div class="wrap"><p id="tag">Spend the time on the alert, not on the tabs.</p></div></div>
+
+<section class="wrap" id="score">
+<p class="eyebrow rv">Optional score</p>
+<h2 class="rv">Add your own keys for a score</h2>
+<p class="lead rv">Paste free API keys for VirusTotal, AbuseIPDB or AlienVault OTX into the panel's settings. Each lookup then gets a score, a confidence line and one evidence row per vendor.</p>
+<div class="bands">
+<div class="band rv" style="--c:#2e9e6a"><i></i><b>Likely clean</b><span>1-24</span></div>
+<div class="band rv" style="--c:#d39a1c"><i></i><b>Suspicious</b><span>25-59</span></div>
+<div class="band rv" style="--c:#de5148"><i></i><b>Malicious</b><span>60-99</span></div>
+</div>
+<p class="note rv" style="max-width:none"><strong>A triage aid, not a verdict.</strong> One weak signal is never scored as malicious, and no answers means <strong>Not enough data</strong>, not clean. Without keys, every source link still works. Read <a href="https://github.com/canmenzo/ThreatIntelSearch#how-the-score-works">how the score works</a>.</p>
+</section>
+
+<section class="wrap" id="privacy">
+<p class="eyebrow rv">Privacy</p>
+<h2 class="rv">Indicators go only where you send them</h2>
+<p class="lead rv">No servers, no account, no analytics. The extension collects nothing, and nothing reaches its author.</p>
+<div class="facts">
+<div class="card rv"><h3>What is sent</h3><ul><li>The indicator, to the site whose button you click</li><li>With API keys, the indicator and that vendor's key, straight to its API</li><li>Only when you open a lookup</li></ul></div>
+<div class="card rv"><h3>What is never sent</h3><ul><li>Anything to the author</li><li>Page content beyond your selection</li><li>Anything to a vendor you have no key for</li></ul></div>
+<div class="card rv"><h3>What is stored</h3><ul><li>Your optional keys and settings, in local extension storage</li><li>Score results, for 30 minutes</li><li>Uninstalling removes everything</li></ul></div>
+</div>
+<p class="note rv"><strong>Vendor terms.</strong> Each vendor handles requests under its own privacy policy. Read the <a href="privacy.html">privacy policy</a>.</p>
+</section>
+
+<section class="wrap" id="install">
+<p class="eyebrow rv">Install</p>
+<h2 class="rv">Three steps to your first lookup</h2>
+<ol class="steps rv">
+<li><strong>Install</strong><span>Add it from the <a href="https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg">Chrome Web Store</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/">Firefox Add-ons</a>. The store keeps it up to date.</span></li>
+<li><strong>Try it</strong><span>Select an IP, domain or hash, right-click, and choose <strong>Threat Intel Search</strong>, then <strong>Analyze</strong>.</span></li>
+<li><strong>Add keys, if you want a score</strong><span>Click the gear in the panel and paste your API keys. Skip this and every source link still works.</span></li>
+</ol>
+<div class="note rv"><strong>Browsers.</strong> The Chrome Web Store build also runs in Edge, Brave and Opera. Firefox needs version 140 or newer.</div>
+<div class="note rv"><strong>Manual install.</strong> Builds are on the <a href="https://github.com/canmenzo/ThreatIntelSearch/releases/latest">latest GitHub release</a>. Manual installs do not update on their own.</div>
+</section>
+
+<section class="wrap" id="faq">
+<p class="eyebrow rv">FAQ</p>
+<h2 class="rv">Questions people ask</h2>
+<details class="rv"><summary>Does it cost anything?</summary><p>No. Threat Intel Search is free and MIT licensed. API keys are optional and only needed for the score.</p></details>
+<details class="rv"><summary>Do I need API keys?</summary><p>No. Every source button works without keys. Keys for VirusTotal, AbuseIPDB or AlienVault OTX add the score and the evidence rows.</p></details>
+<details class="rv"><summary>What can I look up?</summary><p>IPv4 and IPv6 addresses, domains, and MD5, SHA1 or SHA256 hashes. If it picks the wrong type, switch it in the panel with one click.</p></details>
+<details class="rv"><summary>What is sent, and to whom?</summary><p>A source button opens that site with the indicator in the address, as if you typed it there. With keys, the indicator and the matching key go straight from your browser to that vendor's API. Nothing goes to the author.</p></details>
+<details class="rv"><summary>Where are my keys kept?</summary><p>In local extension storage in this browser. Score results are cached there for 30 minutes, and <strong>Refresh</strong> skips the cache. Uninstalling removes all of it.</p></details>
+<details class="rv"><summary>Is the score a verdict?</summary><p>No. It is a triage aid. It stops at 1 and 99, and a single weak signal is held below Malicious. Check the evidence rows before you act.</p></details>
+<details class="rv"><summary>Which browsers are supported?</summary><p>Chrome, Edge, Brave and Opera through the Chrome Web Store, and Firefox 140 or newer through Firefox Add-ons.</p></details>
+</section>
+
+<section class="wrap final">
+<div class="panel rv"><img class="pm" src="icon-128.png" alt="" width="48" height="48" loading="lazy"><h2>Your next indicator is one right-click away</h2><div class="cta"><a class="btn lg" href="https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to Chrome</a><a class="btn lg" href="https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to Firefox</a><a class="btn ghost lg" href="https://github.com/canmenzo/ThreatIntelSearch">View source</a></div></div>
+</section>
+
+<section class="wrap" id="more">
+<p class="eyebrow rv">More from menzo</p>
+<h2 class="rv">Other free, open source tools</h2>
+<div class="grid tools"><a class="card rv" href="https://explain.menzo.dev"><img src="https://explain.menzo.dev/icon-128.png" alt="" width="40" height="40" loading="lazy"><h3>Explain</h3><p>Select text, right-click, and a short, plain explanation appears beside it.</p></a><a class="card rv" href="https://babil.menzo.dev"><img src="https://babil.menzo.dev/icon-128.png" alt="" width="40" height="40" loading="lazy"><h3>Babil</h3><p>Live translated captions for YouTube, Twitch and Kick, right in your browser.</p></a><a class="card rv" href="https://hammurabi.menzo.dev"><img src="https://hammurabi.menzo.dev/favicon.svg" alt="" width="40" height="40" loading="lazy"><h3>Hammurabi</h3><p>Live captions and translation for anything your computer plays or hears, on Windows, macOS and Linux.</p></a></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="fb"><a class="brand" href="#top"><img src="icon-128.png" alt="" width="24" height="24">Threat Intel Search</a><p>Threat intel lookups from the right-click menu.</p></div><nav aria-label="Footer"><a href="https://github.com/canmenzo/ThreatIntelSearch">GitHub</a><a href="https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg">Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/">Firefox Add-ons</a><a href="privacy.html">Privacy</a></nav></div><div class="wrap fine"><p>Version 2.1.0. <a href="https://github.com/canmenzo/ThreatIntelSearch/blob/main/LICENSE">MIT licensed</a>. Made by <a href="https://menzo.dev">menzo</a>.</p><nav class="social" aria-label="Social links"><a href="https://x.com/canmenzo" aria-label="X profile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l8.2-9.4L.8 2h6.5l4.4 6.7L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a><a href="https://github.com/canmenzo" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a><a href="https://www.linkedin.com/in/canmenzo/" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="2" fill="currentColor"/><circle cx="6" cy="6" r="1.5" fill="var(--bg)"/><path fill="var(--bg)" d="M4.5 9h3v11h-3zm5.5 0h3v1.5c.7-1.2 1.8-1.8 3.2-1.8 3 0 3.8 1.9 3.8 4.8V20h-3v-6c0-1.7-.3-2.7-1.8-2.7-1.6 0-2.2 1.1-2.2 2.7v6h-3Z"/></svg></a><a href="mailto:hi@menzo.dev" aria-label="Email hi@menzo.dev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 2 9 6 9-6V6l-9 6-9-6v1Z"/></svg></a></nav></div></footer>
+<dialog class="lb" id="lb" aria-label="Screenshot"><img alt=""></dialog>
+<script>
+(function(){
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var demo=document.getElementById("demo"),page=demo.querySelector(".page"),sel=document.getElementById("sel"),menu=document.getElementById("menu"),sub=document.getElementById("sub"),ex=document.getElementById("ex"),an=document.getElementById("an"),replay=document.getElementById("replay"),chips=[].slice.call(document.querySelectorAll("#chips li")),timers=[];
+function place(){
+var p=page.getBoundingClientRect(),s=sel.getBoundingClientRect(),x=s.left-p.left,y=s.bottom-p.top;
+var mw=menu.offsetWidth,sw=sub.offsetWidth,ml=Math.max(12,Math.min(p.width-mw-12,x+s.width-8));
+menu.style.left=ml+"px";menu.style.top=(y-4)+"px";
+var st=y-4+ex.offsetTop-7,sl=ml+mw-4;
+// Open the submenu to the right of the menu, else to its left, else just below its row.
+if(sl+sw>p.width-12)sl=ml-sw+4;
+if(sl<12){sl=Math.min(p.width-sw-12,ml+40);st=y-4+ex.offsetTop+ex.offsetHeight+2}
+sub.style.left=sl+"px";sub.style.top=st+"px";
+// Grow the mock page so the panel always fits: below its top offset on wide screens,
+// and below the page title where it is pinned to the bottom on phones.
+var tp=document.getElementById("tp");page.style.minHeight="";
+page.style.minHeight=Math.max(page.offsetHeight,tp.offsetHeight+(matchMedia("(max-width:640px)").matches?104:48))+"px";
+}
+function stage(n){demo.dataset.stage=n;var c=n>=4?3:n>=2?2:n;chips.forEach(function(e){if(+e.dataset.s===c)e.setAttribute("aria-current","step");else e.removeAttribute("aria-current")})}
+function at(ms,f){timers.push(setTimeout(f,ms))}
+function play(){
+timers.forEach(clearTimeout);timers=[];replay.disabled=true;ex.classList.remove("hot");an.classList.remove("hot");
+stage(0);at(400,function(){stage(1)});at(1100,function(){stage(2)});at(1700,function(){ex.classList.add("hot");stage(3)});
+at(2300,function(){an.classList.add("hot")});
+at(2800,function(){ex.classList.remove("hot");an.classList.remove("hot");stage(4)});
+at(4600,function(){stage(5);replay.disabled=false});
+}
+place();addEventListener("resize",place);
+if(document.fonts)document.fonts.ready.then(place);
+if(rm||!("IntersectionObserver" in window)){stage(5);return}
+replay.hidden=false;replay.addEventListener("click",play);
+stage(0);
+var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();play()}},{threshold:.6});o.observe(demo);
+})();
+(function(){
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var t=document.getElementById("tag");
+t.innerHTML=t.textContent.split(" ").map(function(w){return '<span class="w">'+w+"</span>"}).join(" ");
+var ws=[].slice.call(t.querySelectorAll(".w"));
+var rv=[].slice.call(document.querySelectorAll(".rv"));
+function all(){ws.concat(rv).forEach(function(e){e.classList.add("on")})}
+if(!("IntersectionObserver" in window)||rm){all();return}
+function mk(m){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");o.unobserve(e.target)}})},{rootMargin:m});return o}
+var wo=mk("0px 0px -40% 0px");ws.forEach(function(w){wo.observe(w)});
+// Reveal once an element is well inside the viewport, staggering items that arrive together.
+var ro=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target,d=n++*90;t.style.transitionDelay=d+"ms";t.classList.add("on");ro.unobserve(t);setTimeout(function(){t.style.transitionDelay=""},d+900)})},{threshold:.2,rootMargin:"0px 0px -12% 0px"});
+rv.forEach(function(e){ro.observe(e)});
+var links=[].slice.call(document.querySelectorAll(".links a"));
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){if(a.getAttribute("href")==="#"+e.target.id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}})},{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s)so.observe(s)});
+})();
+(function(){
+var lb=document.getElementById("lb"),img=lb.querySelector("img");
+if(!lb.showModal)return;
+[].slice.call(document.querySelectorAll(".gallery a")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var i=a.querySelector("img");img.src=a.getAttribute("href");img.alt=i.alt;lb.showModal()})});
+lb.addEventListener("click",function(){lb.close()});
+})();
+</script>
+</body>
+</html>
