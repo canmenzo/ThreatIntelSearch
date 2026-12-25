@@ -47,7 +47,7 @@ async function openPanel(query, windowId) {
   api.windows.create(opts);
 }
 
-api.contextMenus.onClicked.addListener((info, tab) => {
+api.contextMenus.onClicked.addListener(async (info, tab) => {
   const raw = (info.selectionText || "").trim();
   if (info.menuItemId === "analyze") {
     const query = new URLSearchParams({ ioc: normalize(raw, ""), type: "", raw: raw.slice(0, 1000), win: tab?.windowId ?? "" });
@@ -57,8 +57,11 @@ api.contextMenus.onClicked.addListener((info, tab) => {
   const sources = SOURCES[info.menuItemId];
   const ioc = sources && normalize(raw, info.menuItemId);
   if (!ioc) return;
-  sources.forEach((url, i) => {
-    api.tabs.create({ url: url.replace("%s", encodeURIComponent(ioc)), ...(tab && { windowId: tab.windowId, index: tab.index + 1 + i }) });
+  const { sourcesOff } = await api.storage.local.get("sourcesOff");
+  const picked = pickedSources(info.menuItemId, sourcesOff);
+  const targets = picked.length < SEARCH_TARGETS[info.menuItemId].length ? picked : sources.map((url) => ({ url }));
+  targets.forEach((target, i) => {
+    api.tabs.create({ url: buildUrl(target, ioc), ...(tab && { windowId: tab.windowId, index: tab.index + 1 + i }) });
   });
 });
 

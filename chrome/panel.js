@@ -21,6 +21,7 @@ let run = 0;
 let shownScore = 0;
 let countFrame = 0;
 let scored = false;
+let sourcesOff;
 
 // One panel at a time: the background hands new lookups to this window instead of opening another.
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -88,7 +89,6 @@ function setType(type) {
   $("algo").textContent = type === "hash" && detected === "hash" ? ALGO[hashAlgo(ioc)] : "";
   $("defang").hidden = $("hint-defang").hidden = !ioc || type === "hash";
   $("openall").hidden = !ioc || !type;
-  if (type) $("open-all-label").textContent = `Open all ${SEARCH_TARGETS[type].length} ${NAME[type]} sources`;
   renderWarning();
   renderSources();
   score();
@@ -115,7 +115,10 @@ function renderSources() {
     box.append(el("p", "muted", "Pick a type to see sources."));
     return;
   }
-  SEARCH_TARGETS[current].forEach((target, i) => {
+  const targets = pickedSources(current, sourcesOff);
+  const all = targets.length === SEARCH_TARGETS[current].length ? "all " : "";
+  $("open-all-label").textContent = `Open ${all}${plural(targets.length, `${NAME[current]} source`)}`;
+  targets.forEach((target, i) => {
     const url = buildUrl(target, ioc);
     const b = el("button", "src");
     b.title = `${url}\nShortcut: ${i + 1}`;
@@ -295,13 +298,17 @@ if (others.length) {
 document.title = ioc ? `${ioc} · Threat Intel Search` : "Threat Intel Search";
 
 $("settings").onclick = () => api.runtime.openOptionsPage();
+$("choose").onclick = async () => {
+  await openTabs([api.runtime.getURL("options.html#sources")]);
+  if (originWindow != null) api.windows.update(originWindow, { focused: true }).catch(() => {});
+};
 $("score-action").onclick = () => api.runtime.openOptionsPage();
 $("how").onclick = () => openTabs([HOW_URL]);
 $("refresh").onclick = () => score(true);
 $("copy").onclick = () => copy(ioc, "Copied", $("copy"));
 $("defang").onclick = () => copy(defanged(), "Copied defanged", $("defang"));
 for (const b of $("types").querySelectorAll("button")) b.onclick = () => setType(b.dataset.type);
-$("open-all").onclick = () => openTabs(SEARCH_TARGETS[current].map((t) => buildUrl(t, ioc)));
+$("open-all").onclick = () => openTabs(pickedSources(current, sourcesOff).map((t) => buildUrl(t, ioc)));
 
 addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -314,4 +321,14 @@ addEventListener("keydown", (e) => {
   else if (/^[1-9]$/.test(key)) document.querySelectorAll(".src")[key - 1]?.click();
 });
 
-setType(current);
+api.storage.local.onChanged.addListener((changes) => {
+  if (!changes.sourcesOff) return;
+  sourcesOff = changes.sourcesOff.newValue;
+  renderSources();
+  fit();
+});
+
+api.storage.local.get("sourcesOff").then((stored) => {
+  sourcesOff = stored.sourcesOff;
+  setType(current);
+});

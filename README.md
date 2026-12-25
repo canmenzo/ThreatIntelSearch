@@ -34,8 +34,9 @@ Right-click an IP, domain, or file hash and get a compact lookup panel: every OS
 
 ### 🔥 Features
 
-- 🖱️ Right-click menu: **Analyze** opens the panel (auto-detect); **I** (IP) / **D** (Domain) / **H** (Hash) skip the panel and open the classic sources in new tabs, like v1 (IP: VirusTotal, AlienVault OTX, AbuseIPDB, MaxMind; Domain: VirusTotal, AlienVault OTX, AbuseIPDB; Hash: VirusTotal)
+- 🖱️ Right-click menu: **Analyze** opens the panel (auto-detect); **I** (IP) / **D** (Domain) / **H** (Hash) skip the panel and open sources in new tabs: the ones you picked in settings, or the classic v1 set if you haven't (IP: VirusTotal, AlienVault OTX, AbuseIPDB, MaxMind; Domain: VirusTotal, AlienVault OTX, AbuseIPDB; Hash: VirusTotal)
 - 📋 Panel shows the indicator with a type badge, a score circle, one numbered button per source, and **Open all** for the type
+- ☑️ Pick which sources to use for each type in settings (all are on by default)
 - 🛑 Flags private, reserved, and documentation IPs so you don't waste lookups on them
 - 🔗 Sources (links only, no account needed):
 

@@ -33,6 +33,13 @@ const SEARCH_TARGETS = {
   ]
 };
 
+// The sources the user left on. `off` is the stored sourcesOff: { type: [names] }, only what was switched off,
+// so sources added later start on and names that no longer exist are ignored.
+function pickedSources(type, off = {}) {
+  const on = SEARCH_TARGETS[type].filter((t) => !off[type]?.includes(t.name));
+  return on.length ? on : SEARCH_TARGETS[type];
+}
+
 const IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
 const HASH = /^(?:[a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{64})$/i;
 const DOMAIN = /^(?=.{4,253}$)(?:(?!-)[a-z0-9_-]{1,63}(?<!-)\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i;

@@ -483,6 +483,15 @@ kbd {
 
 /* sources */
 
+.sources-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sources-head .link { color: var(--muted); font-size: 11.5px; }
+.sources-head .link:hover { color: var(--text); }
+
 .sources {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -626,6 +635,11 @@ kbd {
 
 .check:hover { border-color: var(--border-hi); }
 .check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+.picks { display: flex; flex-direction: column; gap: 14px; margin: 4px 0 6px; }
+.picks .sources { margin-top: 6px; }
+.picks .check { padding: 7px 10px; border-radius: 7px; background: var(--bg); font-weight: 400; }
+.picks .check:has(:disabled), .picks :disabled { cursor: default; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 

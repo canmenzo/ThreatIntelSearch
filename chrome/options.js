@@ -4,6 +4,8 @@ const $ = (id) => document.getElementById(id);
 
 const TYPE_LABEL = { ip: "IPs", domain: "domains", hash: "hashes" };
 
+const TYPE_NAME = { ip: "IP", domain: "Domain", hash: "Hash" };
+
 const STATUS = {
   unset: ["Not set", ""],
   saved: ["Saved, not tested yet", ""],
@@ -68,6 +70,57 @@ function keyCard(id, src) {
   return card;
 }
 
+function pickGroup(type) {
+  const title = document.createElement("div");
+  title.id = `picks-${type}`;
+  title.textContent = `${TYPE_NAME[type]} `;
+  const note = document.createElement("span");
+  note.className = "muted";
+  note.textContent = "· one has to stay on";
+  title.append(note);
+
+  const list = document.createElement("div");
+  list.className = "sources";
+  for (const { name } of SEARCH_TARGETS[type]) {
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = name;
+    input.onchange = savePicks;
+    const label = document.createElement("label");
+    label.className = "check";
+    label.append(input, name);
+    list.append(label);
+  }
+
+  const group = document.createElement("div");
+  group.dataset.type = type;
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-labelledby", title.id);
+  group.append(title, list);
+  return group;
+}
+
+function showPicks(off) {
+  for (const group of $("picks").children) {
+    const on = pickedSources(group.dataset.type, off).map((t) => t.name);
+    for (const input of group.querySelectorAll("input")) {
+      input.checked = on.includes(input.value);
+      input.disabled = input.checked && on.length === 1;
+    }
+    group.querySelector(".muted").hidden = on.length > 1;
+  }
+}
+
+function savePicks() {
+  const sourcesOff = {};
+  for (const group of $("picks").children) {
+    const off = [...group.querySelectorAll("input:not(:checked)")].map((input) => input.value);
+    if (off.length) sourcesOff[group.dataset.type] = off;
+  }
+  showPicks(sourcesOff);
+  api.storage.local.set({ sourcesOff });
+}
+
 async function save(keys, granted) {
   const unused = Object.keys(API_SOURCES).filter((id) => !keys[id]).map((id) => API_SOURCES[id].origin);
   if (unused.length) await api.permissions.remove({ origins: unused, ...(unused.length === Object.keys(API_SOURCES).length && DATA_COLLECTION) });
@@ -109,9 +162,20 @@ $("clear-cache").onclick = async () => {
   $("saved").textContent = "Cached scores cleared.";
 };
 
+$("reset-sources").onclick = () => {
+  showPicks();
+  api.storage.local.remove("sourcesOff");
+};
+
+api.storage.local.onChanged.addListener((changes) => {
+  if (changes.sourcesOff) showPicks(changes.sourcesOff.newValue);
+});
+
+for (const type of TYPES) $("picks").append(pickGroup(type));
 for (const [id, src] of Object.entries(API_SOURCES)) $("keys").append(keyCard(id, src));
 
-api.storage.local.get(["keys", "scoring", "keyStatus"]).then(({ keys = {}, scoring = true, keyStatus = {} }) => {
+api.storage.local.get(["keys", "scoring", "keyStatus", "sourcesOff"]).then(({ keys = {}, scoring = true, keyStatus = {}, sourcesOff }) => {
+  showPicks(sourcesOff);
   $("scoring").checked = scoring;
   for (const id in API_SOURCES) {
     $(`key-${id}`).value = keys[id] || "";

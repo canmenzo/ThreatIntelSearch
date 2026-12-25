@@ -64,7 +64,11 @@ when menus are registered (`onInstalled`/`onStartup` vs top level).
    line (network, country) appears under the address. A second lookup of the same
    indicator within 30 minutes says "Cached N min ago"; **Refresh** (or `R`) re-queries.
    Press `1` to open the first source, `D` to copy the indicator defanged, `O` to open all.
-8. Untick **Fetch a score when I open a lookup**: no API requests at all.
+8. **Choose** next to "Sources" opens settings at the Sources section. Untick 4 domain sources:
+   an open domain panel drops to 3 right away, numbered 1 to 3, and says **Open 3 domain sources**.
+   **D (Domain)** now opens those 3; **I (IP Address)** still opens the 4 from step 5. With one
+   source left in a type, its box is locked. **Reset to default** brings everything back.
+9. Untick **Fetch a score when I open a lookup**: no API requests at all.
 
 ## Package
 
