@@ -1,6 +1,6 @@
 # Privacy Policy: Threat Intel Search
 
-Last updated: 2026-10-13
+Last updated: 2026-12-30
 
 Threat Intel Search does **not** collect, store on any server, transmit to its
 author, or sell any user data. It has no servers, no analytics, and no telemetry.
@@ -17,7 +17,7 @@ Stored in the browser's local extension storage, never sent to the author:
 
 - Your optional VirusTotal, AbuseIPDB, and AlienVault OTX API keys, and whether
   each vendor last accepted or rejected them.
-- Your "fetch a score" setting.
+- Your "fetch a score" setting, and which sources you switched off.
 - Recent score results (the indicator and a one-line summary per vendor) for 30
   minutes, so repeat lookups don't use up your API quota. The settings page has
   a button to clear them, and uninstalling the extension removes everything.

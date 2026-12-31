@@ -77,10 +77,10 @@ PowerShell 5.1's `Compress-Archive` writes backslashes, which the stores can rej
 
 ```powershell
 # Firefox / AMO
-tar.exe --format zip -cf threat_intel_search-2.1.0.xpi manifest.json background.js common.js icons.js ui.css panel.html panel.js options.html options.js icons
+tar.exe --format zip -cf threat_intel_search-2.2.0.xpi manifest.json background.js common.js icons.js ui.css panel.html panel.js options.html options.js icons
 
 # Chrome Web Store (leaves out chrome/store/)
-tar.exe --format zip -cf threat_intel_search-chrome-2.1.0.zip -C chrome manifest.json background.js common.js icons.js ui.css panel.html panel.js options.html options.js icons
+tar.exe --format zip -cf threat_intel_search-chrome-2.2.0.zip -C chrome manifest.json background.js common.js icons.js ui.css panel.html panel.js options.html options.js icons
 ```
 
 `npx web-ext lint --source-dir . --ignore-files "chrome/**" "*.md" LICENSE` runs Mozilla's
