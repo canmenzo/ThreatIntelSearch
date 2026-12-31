@@ -1,62 +1,58 @@
-# 🔎 Threat Intel Search
+# Threat Intel Search
 
-Right-click an IP, domain, or file hash and get a compact lookup panel: every OSINT source one click away, plus an optional threat score from your own API keys. Built for SOC analysts.
+Right-click an IP, domain or file hash and look it up across OSINT sources from one small panel. Add your own free API keys and it also gives you a threat score. Built for SOC analysts.
 
 [![Firefox Add-ons](https://img.shields.io/amo/v/threat-intel-search?label=Firefox%20Add-ons&color=blue)](https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/lmjmpdlnhndlndeiofcfimainondjbcg?label=Chrome%20Web%20Store&color=blue)](https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg)
 [![Source version](https://img.shields.io/github/manifest-json/v/canmenzo/ThreatIntelSearch?label=source&color=blueviolet)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
----
+![An IP address selected in a firewall log, with the Threat Intel Search panel open beside it showing a score of 99, Malicious](docs/img/shot-lookup.webp)
 
-### What's new in v2.1
+## Install
 
-- **Redesigned panel**: flatter and calmer, with color reserved for the verdict. Every label is sentence case.
-- **Context line** under the indicator: network owner, usage type, country, Tor exit, registrar, file type and name, taken from the vendor answers you already pay quota for.
-- **Evidence you can read**: each vendor row has a meter showing how hard it pushed the score and which way, and a second line saying why.
-- **Smarter score**: detections from major engines count extra, VirusTotal categories and sandbox verdicts are used, signed and vendor-distributed files lean clean, abuse reports on CDN addresses count half, and a strong detection that another vendor contradicts is held at Suspicious instead of cancelling out to clean.
-- **Several indicators in one selection**: select a whole log line and the other IPs, domains and hashes in it are one click away.
-- **Refang**: also handles `[://]`, `[@]`, `[at]` and `.`.
-- **Shortcuts**: `R` refreshes the score, `O` opens every source.
-- The right-click entries use the extension icon instead of an emoji.
+- **Firefox, LibreWolf**: [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/)
+- **Chrome, Edge, Brave, Opera**: [Chrome Web Store](https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg)
 
----
+To install by hand, take the build from the [latest release](https://github.com/canmenzo/ThreatIntelSearch/releases/latest). Manual installs don't update themselves. To run from source, see [DEV.md](DEV.md).
 
-### ✨ What's new in v2
+## Use
 
-- 🪟 **Lookup panel** from the new **Analyze** menu entry, which auto-detects the type
-- 🧹 **Input cleanup**: strips quotes and URL schemes, reduces URLs to their host, defangs `evil[.]com` / `hxxp://`, and offers a one-click type switch if you picked wrong
-- 🌐 **More sources**: GreyNoise, Shodan InternetDB, urlscan.io, SecurityTrails, Whois, crt.sh, MalwareBazaar, Hybrid Analysis
-- 🎯 **Optional score** from your own VirusTotal / AbuseIPDB / AlienVault OTX keys, using an evidence-based (naive Bayes) model with a confidence line and per-vendor evidence rows
-- ⌨️ **Shortcuts**: `1`-`9` open a source, `C` copies, `D` copies defanged, `Esc` closes
+Select an indicator, right-click, and pick from the menu:
 
----
+- **Analyze** detects the type and opens the panel.
+- **I**, **D** and **H** skip the panel and open IP, domain or hash sources in new tabs.
 
-### 🔥 Features
+Defanged input works (`evil[.]com`, `hxxp://`), and so does a full URL or a whole log line. The panel flags private and reserved IPs so you don't waste a lookup on them.
 
-- 🖱️ Right-click menu: **Analyze** opens the panel (auto-detect); **I** (IP) / **D** (Domain) / **H** (Hash) skip the panel and open sources in new tabs: the ones you picked in settings, or the classic v1 set if you haven't (IP: VirusTotal, AlienVault OTX, AbuseIPDB, MaxMind; Domain: VirusTotal, AlienVault OTX, AbuseIPDB; Hash: VirusTotal)
-- 📋 Panel shows the indicator with a type badge, a score circle, one numbered button per source, and **Open all** for the type
-- ☑️ Pick which sources to use for each type in settings (all are on by default)
-- 🛑 Flags private, reserved, and documentation IPs so you don't waste lookups on them
-- 🔗 Sources (links only, no account needed):
+| Type | Sources |
+|---|---|
+| IP | VirusTotal, AlienVault OTX, AbuseIPDB, MaxMind, GreyNoise, Shodan InternetDB, urlscan.io |
+| Domain | VirusTotal, AlienVault OTX, AbuseIPDB, urlscan.io, SecurityTrails, Whois, crt.sh |
+| Hash (MD5, SHA1, SHA256) | VirusTotal, AlienVault OTX, MalwareBazaar, Hybrid Analysis |
 
-  | Type | Sources |
-  |---|---|
-  | 🌍 IP | VirusTotal, AlienVault OTX, AbuseIPDB, MaxMind, GreyNoise, Shodan InternetDB, urlscan.io |
-  | 🏷️ Domain | VirusTotal, AlienVault OTX, AbuseIPDB, urlscan.io, SecurityTrails, Whois, crt.sh |
-  | 🧬 Hash (MD5, SHA1, SHA256) | VirusTotal, AlienVault OTX, MalwareBazaar, Hybrid Analysis |
+The links need no account. Settings let you pick which sources each type uses.
 
-- 🚫 No data collection, no tracking, no servers
+Shortcuts: `1`-`9` open a source, `O` opens all, `C` copies, `D` copies defanged, `R` refreshes the score, `Esc` closes.
 
----
+![Three panels: a malicious IP address, a suspicious domain and a likely clean file hash](docs/img/shot-verdicts.webp)
 
-### 🎯 The score (optional)
+## Score (optional)
 
-Add free API keys in settings (gear icon in the panel). When you open a lookup, the circle fills in: **Likely clean** (1-24), **Suspicious** (25-59), or **Malicious** (60-99), with a **confidence** line (high / medium / low / sources disagree). One row per vendor shows what it found, why, and how hard it pushed the score; click a row to open that vendor's page.
+Add free VirusTotal, AbuseIPDB or AlienVault OTX keys in settings. Each lookup then reads **Likely clean** (1-24), **Suspicious** (25-59) or **Malicious** (60-99), with a confidence line and one row per vendor saying what it found.
 
-#### How the score works
+![The settings page with three API keys saved and tested](docs/img/shot-settings.webp)
 
-Each vendor's answer becomes **evidence** (log-odds): positive pushes toward malicious, negative toward clean. Evidence is added to a prior (things analysts right-click are more often bad than random traffic) and mapped to 0-100. A strong detection from one vendor isn't averaged away by another that has simply never seen the indicator, and weak signals that agree add up.
+### How the score works
+
+Each vendor's answer becomes evidence for or against, and the evidence adds up to a score. A strong detection isn't averaged away by a vendor that has never seen the indicator. One weak signal alone never reads as malicious. No answers means **Not enough data**, which is not the same as clean. Treat the score as a heuristic, not a verdict.
+
+<details>
+<summary>Weights, caps and edge cases</summary>
+
+<br>
+
+Evidence is measured in log-odds, added to a prior and mapped to 0-100 (naive Bayes).
 
 | Source | Covers | Toward malicious | Toward clean |
 |---|---|---|---|
@@ -73,36 +69,14 @@ Each vendor's answer becomes **evidence** (log-odds): positive pushes toward mal
 - No answers means a gray circle and **Not enough data**. Unknown is not the same as clean. The links work either way.
 - Results are cached locally for 30 minutes (**Refresh** bypasses it). Rejected keys (401/403) are flagged in settings; rate limits (429) show in the panel.
 
-The score is a convenience heuristic, not a verdict.
+</details>
 
----
+## Privacy
 
-### 📦 Installation
+No tracking and no server. API keys and cached results stay in your browser. With keys added, opening a lookup sends the indicator straight to those vendors and nobody else. Full policy: [PRIVACY.md](PRIVACY.md).
 
-**Official stores** (recommended, auto-updates):
+## License
 
-| Browser | Store |
-|---|---|
-| 🦊 Firefox, LibreWolf | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/threat-intel-search/) |
-| 🌐 Chrome, Edge, Brave, Opera | [Chrome Web Store](https://chromewebstore.google.com/detail/threat-intel-search/lmjmpdlnhndlndeiofcfimainondjbcg) |
+[MIT](LICENSE). Do whatever you want, just don't be evil. UI icons are [Iconly](https://iconly.pro/) (Light set) by Piqo Design, via [react-iconly](https://github.com/jrgarciadev/react-iconly) (MIT).
 
-**Manual** (no auto-updates): grab the build from the [latest release](https://github.com/canmenzo/ThreatIntelSearch/releases/latest).
-
-- **Firefox**: drag the `.xpi` into `about:addons`.
-- **Chromium**: unzip the `-chrome` `.zip`, open `chrome://extensions`, enable **Developer mode**, **Load unpacked**.
-
-**From source**: the repo root is the Firefox build (MV2), `chrome/` is the Chrome build (MV3). See [DEV.md](DEV.md).
-
----
-
-### 🛡️ Privacy
-
-Nothing is collected by the extension or its author. Link buttons open the vendor's site as if you typed the indicator yourself. If you add API keys, the indicator and key go straight from your browser to that vendor, only for vendors you configured and only when you open a lookup. Keys and cached results stay in local extension storage. Full policy: [PRIVACY.md](PRIVACY.md).
-
----
-
-### 📄 License & credits
-
-- MIT. Do whatever you want, just don't be evil.
-- UI icons: [Iconly](https://iconly.pro/) (Light set) by Piqo Design, via [react-iconly](https://github.com/jrgarciadev/react-iconly) (MIT).
-- Made by someone who got tired of clicking through 5 tabs to check an IP. Contributions welcome.
+Made by someone who got tired of clicking through 5 tabs to check an IP. Contributions welcome. Screenshots use sample data.
